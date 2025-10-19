@@ -3,11 +3,6 @@ import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
-// part 'main.g.dart'; // not used for generator but keeps optional compatibility
-
-// -----------------------------
-// TASK MODEL & MANUAL ADAPTER
-// -----------------------------
 enum Priority { low, medium, high }
 
 int _priorityOrder(Priority p) {
@@ -178,7 +173,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
     // Read all tasks from the box and sort them by priority (high -> low) and then by completion (incomplete first)
     final tasks = tasksBox.values.toList();
     tasks.sort((a, b) {
-      final pOrder = _priorityOrder(b.priority).compareTo(_priorityOrder(a.priority));
+      final pOrder =
+          _priorityOrder(b.priority).compareTo(_priorityOrder(a.priority));
       if (pOrder != 0) return pOrder;
       // incomplete first
       if (a.completed != b.completed) {
@@ -200,7 +196,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
     if (name.isEmpty) return;
 
     final id = DateTime.now().millisecondsSinceEpoch.toString();
-    final task = Task(id: id, name: name, completed: false, priority: _selectedPriority);
+    final task =
+        Task(id: id, name: name, completed: false, priority: _selectedPriority);
 
     setState(() {
       tasksBox.put(task.id, task);
@@ -230,7 +227,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
   }
 
   void _editTaskName(Task task) async {
-    final TextEditingController editController = TextEditingController(text: task.name);
+    final TextEditingController editController =
+        TextEditingController(text: task.name);
     final result = await showDialog<String?>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -241,7 +239,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
           decoration: InputDecoration(hintText: 'Task name'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: Text('Cancel')),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, editController.text.trim()),
             child: Text('Save'),
@@ -297,9 +296,11 @@ class _TaskListScreenState extends State<TaskListScreen> {
             tooltip: 'Clear completed',
             icon: Icon(Icons.cleaning_services_outlined),
             onPressed: () {
-              final completed = tasksBox.values.where((t) => t.completed).toList();
+              final completed =
+                  tasksBox.values.where((t) => t.completed).toList();
               if (completed.isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('No completed tasks')));
+                ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('No completed tasks')));
                 return;
               }
               for (final t in completed) {
@@ -350,7 +351,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
                   value: p,
                   child: Row(
                     children: [
-                      Container(width: 10, height: 10, decoration: BoxDecoration(color: _priorityColor(p), shape: BoxShape.circle)),
+                      Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                              color: _priorityColor(p),
+                              shape: BoxShape.circle)),
                       SizedBox(width: 8),
                       Text(_priorityLabel(p)),
                     ],
@@ -384,7 +390,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
         final items = _tasks;
         if (items.isEmpty) {
           return Center(
-            child: Text('No tasks yet — add one above!', style: TextStyle(fontSize: 16)),
+            child: Text('No tasks yet — add one above!',
+                style: TextStyle(fontSize: 16)),
           );
         }
         return ListView.separated(
@@ -394,7 +401,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
             final task = items[index];
             return Card(
               elevation: 1,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
               child: ListTile(
                 leading: Checkbox(
                   value: task.completed,
@@ -405,7 +413,9 @@ class _TaskListScreenState extends State<TaskListScreen> {
                   child: Text(
                     task.name,
                     style: TextStyle(
-                      decoration: task.completed ? TextDecoration.lineThrough : TextDecoration.none,
+                      decoration: task.completed
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -421,7 +431,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Container(width: 8, height: 8, decoration: BoxDecoration(color: _priorityColor(task.priority), shape: BoxShape.circle)),
+                          Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                  color: _priorityColor(task.priority),
+                                  shape: BoxShape.circle)),
                           SizedBox(width: 8),
                           Text(_priorityLabel(task.priority)),
                         ],
@@ -443,7 +458,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
                           value: p,
                           child: Row(
                             children: [
-                              Container(width: 8, height: 8, decoration: BoxDecoration(color: _priorityColor(p), shape: BoxShape.circle)),
+                              Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: BoxDecoration(
+                                      color: _priorityColor(p),
+                                      shape: BoxShape.circle)),
                               SizedBox(width: 8),
                               Text(_priorityLabel(p)),
                             ],
@@ -474,7 +494,8 @@ class _TaskListScreenState extends State<TaskListScreen> {
         title: Text('Delete task?'),
         content: Text('Are you sure you want to delete "${task.name}"?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: Text('Cancel')),
           ElevatedButton(
             onPressed: () {
               _deleteTask(task);
